@@ -15,7 +15,7 @@ The process of self-reproducing can be presented as following:
 
 == 2. Modern interpretation of J. v. Neumann model
 
-It is obvious that all of an automata's components theoretically can be represented as programs or as modules of a compound system. 
+It is obvious that all of automata's components theoretically can be represented as programs or as modules of a compound system. 
 Suppose we have all of those modules. From the practical point of view the module D is the most important - it does the job. Lets call it application, the other ones we'll name as following: 
 * A - builder; 
 * B - copier; 
