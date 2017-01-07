@@ -62,11 +62,13 @@ So, in the case, if the new system should fail, the old one can replace it insta
 == Octopus Cloud Interactive Platform (CIP)
 
 An Octopus CIP (http://www.octopuscip.comcastbiz.net) based application, consists of models. These models can be as simple or as complex as they need to be. Models are completely independent, without any hard links to each other. Only some external entity can be aware of models and the ways they can be interconnected. This design makes the system very lightweight and yet, robust and resilient.
-When cloud advantages are applied to modular designs like Octopus, we beget the elasticity, necessary to run very large scale applications. Thousands, or hundreds of thousands of models can run in parallel. Cloud also solves the issue of start-up costs, since it is consumed as a utility (when the cooking process is completed, the stove can be turned off). 
+
+When cloud advantages are applied to modular designs like Octopus, we beget the elasticity, necessary to run very large scale applications. Thousands, or hundreds of thousands of models can run in parallel. Cloud also solves the issue of start-up costs, since it is consumed as a utility (when the cooking process is completed, the stove can be turned off).
+ 
 Octopus CIP is using self-reproduction paradigm as a foundation for the system development, implementation, management and evolution. Current version implements only some elements of the self-reproductive life cycle. 
+
 The life cycle of the Octopus CIP applications:
 1. We start with S0 = <A0, B0, C0, D0, d(DP0)>, Octopus applications hold in object database only processing models and processors from which they are built;
 2. Application (D0) can make changes in the collection of the processing models by creating new models or changing old ones directly in the object database - d(DP1). To make those changes application D uses specialized models;
-3. Controller C0 then runs the builder A0, that creates new instances of the DP1 component: 
-	A0: d(DP1) --> DP1;
-Finally controller C0 compose a new system S1 = <A0, B0, C0, D1, d(DP1)>.
+3. Controller C0 then runs the builder A0, that creates new instances of the DP1 component: A0: d(DP1) --> DP1;
+4. Finally controller C0 compose a new system S1 = <A0, B0, C0, D1, d(DP1)>.
