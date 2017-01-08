@@ -6,12 +6,13 @@ Suppose we have a compound automata <A, B, C, D>, where: A - universal construct
 The process of self-reproducing can be presented as following:
 
 *C* issues order to *B* to make descriptions of each component:  
-* C: B(A, B, C) --> {d(A), d(B), d(C)};
+* C: B(A, B, C) --> {d(A), d(B), d(C), d(D)};
 *C* orders *A* to create new instances of each component using a corresponding description:
 * A(d(A)) --> A1;  
 * A(d(B)) --> B1; 
 * A(d(C)) --> C1;
-*C* composes a new automata from newly created components <A1, B1, C1>.
+* A(d(D)) --> D1;
+*C* composes a new automata from newly created components <A1, B1, C1, D1>.
 
 == 2. Modern interpretation of J. v. Neumann model
 
@@ -19,9 +20,10 @@ It is obvious that all of automata's components theoretically can be represented
 Suppose we have all of those modules. From the practical point of view the module D is the most important - it does the job. Lets call it application, the other ones we'll name as following: 
 * A - builder; 
 * B - copier; 
-* C - controller. 
+* C - controller;
+* D - application. 
 
-To run application (module D) we need to make a following steps:
+In order to run new version of the application (module D) we first have to build it from the following steps:
 1. Run controller *C*, controller then will load *A*, *B* and *D* and run the copier *B*.
 2. Copier will save all components (A, B, C and D) in the object database - d(A, B, C, D).
 3. Then controller can run application (D);
